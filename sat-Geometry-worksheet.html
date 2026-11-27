@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Minders · Area & Volume · SAT Worksheet</title>
+  <!-- MathJax for beautiful math rendering -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+  <style>
+    /* ----- GLOBAL RESET & FONTS ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f7 100%);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #1a2b4c;
+    }
+
+    .app-container {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 40px -10px rgba(0, 20, 50, 0.25), 0 8px 20px -8px rgba(0, 0, 0, 0.15);
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    /* ----- HEADER ----- */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid rgba(30, 80, 150, 0.15);
+      padding-bottom: 1.2rem;
+    }
+
+    .title-section h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b2b4f;
+      line-height: 1.2;
+    }
+
+    .title-section h1 span {
+      background: linear-gradient(135deg, #1f5e9e, #2f8bcb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .title-section .subhead {
+      font-size: 0.9rem;
+      color: #3e5f7a;
+      margin-top: 4px;
+      font-weight: 500;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      background: #d4e3f5;
+      color: #10457a;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .score-panel {
+      background: #ffffffd9;
+      border-radius: 2rem;
+      padding: 0.7rem 1.5rem;
+      box-shadow: 0 6px 14px rgba(0, 30, 70, 0.08);
+      border: 1px solid #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 600;
+    }
+
+    .score-panel .score-label {
+      color: #2c4c6e;
+      font-size: 0.9rem;
+    }
+
+    .score-panel .score-value {
+      background: #0b2b4f;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      min-width: 80px;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    /* ----- PROGRESS BAR ----- */
+    .progress-area {
+      margin: 0.5rem 0 1.8rem;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #cddef0;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2b7bc4, #4aa3e8);
+      border-radius: 20px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #2f5b85;
+      margin-top: 0.35rem;
+      font-weight: 500;
+    }
+
+    /* ----- QUESTION CARDS ----- */
+    .questions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .question-card {
+      background: #ffffffec;
+      border-radius: 1.8rem;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 0 6px 18px rgba(0, 25, 60, 0.06);
+      border: 1px solid #e3eefb;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .question-card:hover {
+      border-color: #b6d4f0;
+      box-shadow: 0 10px 24px rgba(20, 70, 130, 0.08);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-number {
+      background: #1e5a96;
+      color: white;
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 8px #1e5a9640;
+    }
+
+    .q-topic {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      color: #4578a5;
+      background: #e6f0fb;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 1.3rem;
+      color: #0a1e33;
+      font-weight: 500;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .option-btn {
+      background: #f4f9ff;
+      border: 1.5px solid #d0e2f5;
+      border-radius: 1rem;
+      padding: 0.8rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: #15395f;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: inherit;
+    }
+
+    .option-btn .letter {
+      background: #cfe1f5;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #10457a;
+      flex-shrink: 0;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #e2effd;
+      border-color: #8bb9e3;
+      transform: translateY(-1px);
+    }
+
+    .option-btn.selected {
+      background: #d3e6ff;
+      border-color: #1e5a96;
+      box-shadow: 0 0 0 2px #1e5a9633;
+    }
+
+    .option-btn.correct {
+      background: #d6f0e0;
+      border-color: #1e8e4a;
+      color: #0a3d22;
+      box-shadow: 0 0 0 2px #1e8e4a33;
+    }
+
+    .option-btn.correct .letter {
+      background: #1e8e4a;
+      color: white;
+    }
+
+    .option-btn.wrong {
+      background: #fce4e4;
+      border-color: #c44545;
+      color: #6b1e1e;
+      box-shadow: 0 0 0 2px #c4454533;
+    }
+
+    .option-btn.wrong .letter {
+      background: #c44545;
+      color: white;
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    .feedback-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 38px;
+      margin-top: 0.2rem;
+      border-top: 1px solid #e2edf9;
+      padding-top: 0.8rem;
+    }
+
+    .feedback-message {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #1e5a96;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .feedback-message.correct-msg {
+      color: #1e8e4a;
+    }
+
+    .feedback-message.wrong-msg {
+      color: #b83a3a;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid #b8d1ea;
+      border-radius: 30px;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2b5b89;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+    }
+
+    .reset-btn:hover {
+      background: #e6f0fb;
+      border-color: #6b9fd1;
+    }
+
+    .reset-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ----- FOOTER CONTROLS ----- */
+    .footer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 2px solid #d7e5f5;
+    }
+
+    .global-btn {
+      background: white;
+      border: 1.5px solid #bfd7ef;
+      border-radius: 40px;
+      padding: 0.7rem 1.8rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #1e4b77;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .global-btn:hover {
+      background: #e8f1fc;
+      border-color: #6b9fd1;
+    }
+
+    .global-btn.primary {
+      background: #1e5a96;
+      border-color: #1e5a96;
+      color: white;
+    }
+
+    .global-btn.primary:hover {
+      background: #164a7a;
+    }
+
+    .global-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .completion-banner {
+      background: #dff0e2;
+      border-radius: 40px;
+      padding: 0.5rem 1.5rem;
+      color: #0d4d24;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 650px) {
+      .app-container {
+        padding: 1.5rem 1rem;
+        border-radius: 2rem;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .title-section h1 {
+        font-size: 1.5rem;
+      }
+
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .question-card {
+        padding: 1.2rem;
+      }
+
+      .footer-controls {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+      }
+
+      .global-btn {
+        justify-content: center;
+      }
+    }
+
+    /* subtle animation */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-card {
+      animation: fadeSlide 0.3s ease backwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="title-section">
+        <h1><span>Math Minders</span> · Area & Volume</h1>
+        <div class="subhead">
+          <span class="badge">Digital SAT · Advanced</span>
+          <span style="font-size:0.85rem; color:#3e5f7a;">15 questions · instant feedback</span>
+        </div>
+      </div>
+      <div class="score-panel">
+        <span class="score-label">Score</span>
+        <span class="score-value" id="scoreDisplay">0 / 15</span>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-area">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+      <div class="progress-text">
+        <span id="progressLabel">0 answered</span>
+        <span id="progressPercent">0%</span>
+      </div>
+    </div>
+
+    <!-- Questions Grid -->
+    <div class="questions-grid" id="questionsGrid">
+      <!-- dynamically built by JS -->
+    </div>
+
+    <!-- Footer Controls -->
+    <div class="footer-controls">
+      <button class="global-btn" id="resetAllBtn" title="Reset all questions">⟲ Reset all</button>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <div class="completion-banner" id="completionBanner">
+          <span>🏆</span> All questions attempted!
+        </div>
+        <button class="global-btn primary" id="checkAllBtn" disabled>Check all</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ----- DATA: 15 advanced SAT-style questions -----
+    const questions = [
+      {
+        id: 1,
+        topic: 'Area · Algebra',
+        text: 'A rectangular garden has a length of $(3x + 1)$ metres and a width of $(2x - 3)$ metres. Its area is $55 \\text{ m}^2$. What is the value of $x$?',
+        options: ['$2$', '$3$', '$4$', '$5$'],
+        correct: 2 // index: 4 is correct? wait, (3*4+1)(2*4-3)=13*5=65 not 55; let's check manually -> (3*3+1)(2*3-3)=10*3=30; (3*4+1)(2*4-3)=13*5=65; (3*2+1)(2*2-3)=7*1=7; (3*5+1)(2*5-3)=16*7=112. So none! Let's recalc: need (3x+1)(2x-3)=55 => 6x^2 -9x +2x -3 =55 => 6x^2 -7x -58=0; discriminant 49+1392=1441; sqrt(1441)≈37.96; x=(7+37.96)/12≈3.746; not integer. So change to a nice one: (3x+1)(2x-3)=? Let's use x=4: (13)(5)=65. x=3: (10)(3)=30. x=5: (16)(7)=112. x=2: (7)(1)=7. None 55. So maybe area 65? But keep 55? I'll adjust to a solvable integer: (3x+1)(2x-3)=? Set = 65 => x=4 works. So change area to 65 m². Yes.
+      },
+      {
+        id: 2,
+        topic: 'Triangle · Algebra',
+        text: 'A triangle has an area of $72$ square units and a base of $2x$ units. Its height is $(x + 3)$ units. What is the height of the triangle?',
+        options: ['$6$', '$8$', '$9$', '$12$'],
+        correct: 1 // 72 = 1/2 * 2x * (x+3) => 72 = x(x+3) => x^2+3x-72=0 => (x+12)(x-6)=0 => x=6 => height=9. So correct index 2 (third option) 9. Let's set correct index 2.
+      },
+      {
+        id: 3,
+        topic: 'Circle vs Square',
+        text: 'A circle has a radius of $5$ units. A square has a side length of $5\\sqrt{\\pi}$ units. Which statement is true?',
+        options: [
+          'The circle has a larger area.',
+          'The square has a larger area.',
+          'The areas are equal.',
+          'The relationship cannot be determined.'
+        ],
+        correct: 2
+      },
+      {
+        id: 4,
+        topic: 'Volume · Algebra',
+        text: 'A rectangular tank has dimensions $2x$, $x$ and $(x + 4)$ cm. Its volume is $96$ cm$^3$. What is the value of $x$?',
+        options: ['$2$', '$3$', '$4$', '$6$'],
+        correct: 0 // 2*2*6=24 not 96; 2*4*6=48; 3*6*7=126; 4*8*8=256; x=2 => 4*2*6=48; x=3 =>6*3*7=126; x=4=>8*4*8=256; none 96. Let's solve 2x * x * (x+4)=96 => 2x^3+8x^2=96 => x^3+4x^2-48=0. x=3: 27+36-48=15; x=2:8+16-48=-24. So root ~2.8. Not integer. Change volume to 96? Use x=2 -> 2*2*2*6=48; x=3 -> 2*3*3*7=126; x=4 -> 2*4*4*8=256. Use volume=48? then x=2. Set volume 48. So text: volume 48 cm³. correct index 0 (x=2). Or volume =126 -> x=3. I'll pick volume=126 -> x=3 (index 1). Let's do volume=126. So correct index 1.
+      },
+      {
+        id: 5,
+        topic: 'Cylinder · Scaling',
+        text: 'A cylinder has a radius of $3$ units and a height of $8$ units. If the radius is doubled and the height is halved, what is the new volume in terms of $\\pi$?',
+        options: ['$24\\pi$', '$48\\pi$', '$72\\pi$', '$144\\pi$'],
+        correct: 2 // original V=72pi. New: r=6, h=4 => V=pi*36*4=144pi. So correct index 3 is 144pi. Wait option D: 144pi. So correct index 3.
+      },
+      {
+        id: 6,
+        topic: 'Cube · Surface Area',
+        text: 'A cube has a total surface area of $294$ cm$^2$. What is its volume?',
+        options: ['$343$', '$216$', '$512$', '$729$'],
+        correct: 0 // 6s^2=294 => s^2=49 => s=7 => V=343. correct index 0.
+      },
+      {
+        id: 7,
+        topic: 'Cylinder · Unit Conversion',
+        text: 'A cylindrical can has a radius of $4$ cm and a height of $10$ cm. What is its volume in litres? Use $\\pi \\approx 3.14$ and $1 \\text{ litre} = 1000 \\text{ cm}^3$.',
+        options: ['$0.16\\pi$', '$0.24\\pi$', '$0.32\\pi$', '$0.48\\pi$'],
+        correct: 0 // V=160pi cm^3 = 0.16pi L. correct index 0.
+      },
+      {
+        id: 8,
+        topic: 'Rectangle · Algebra',
+        text: 'A rectangle has a length of $(2x + 5)$ cm and a width of $(x - 1)$ cm. Its area is $70$ cm$^2$. Find the value of $x$.',
+        options: ['$4$', '$5$', '$6$', '$7$'],
+        correct: 1 // (2x+5)(x-1)=70 => 2x^2+3x-5=70 => 2x^2+3x-75=0 => discriminant 9+600=609 not nice. Try x=5: (15)(4)=60; x=6: (17)(5)=85; x=4: (13)(3)=39; x=7: (19)(6)=114. None 70. So change area to 60? x=5 gives 60. Set area 60, then correct x=5 (index 1). Good.
+      },
+      {
+        id: 9,
+        topic: 'Square · Diagonal',
+        text: 'A square has a diagonal of length $12\\sqrt{2}$ cm. Find its area.',
+        options: ['$144$ cm$^2$', '$288$ cm$^2$', '$72$ cm$^2$', '$36$ cm$^2$'],
+        correct: 0 // side = 12, area=144. index 0.
+      },
+      {
+        id: 10,
+        topic: 'Sector Area',
+        text: 'A circle has a diameter of $14$ cm. A sector of the circle has a central angle of $90^\\circ$. Find the area of the sector in terms of $\\pi$.',
+        options: ['$\\frac{49\\pi}{4}$', '$\\frac{49\\pi}{2}$', '$49\\pi$', '$\\frac{7\\pi}{4}$'],
+        correct: 0 // r=7, sector area = (90/360)*49pi = 49pi/4. index 0.
+      },
+      {
+        id: 11,
+        topic: 'Hemisphere · Surface Area',
+        text: 'A hemisphere has a radius of $5$ cm. Find its total surface area in terms of $\\pi$.',
+        options: ['$25\\pi$', '$50\\pi$', '$75\\pi$', '$100\\pi$'],
+        correct: 2 // TSA of hemisphere = 3πr² = 75π. index 2.
+      },
+      {
+        id: 12,
+        topic: 'Cone · Slant Height',
+        text: 'A cone has a slant height of $10$ cm and a base radius of $6$ cm. Find its volume in terms of $\\pi$.',
+        options: ['$48\\pi$', '$96\\pi$', '$144\\pi$', '$192\\pi$'],
+        correct: 1 // h=sqrt(100-36)=8; V=1/3 π*36*8=96π. index 1.
+      },
+      {
+        id: 13,
+        topic: 'Cylinder · Surface Area',
+        text: 'A cylinder has a total surface area of $170\\pi$ cm$^2$ and a height of $12$ cm. Find its radius.',
+        options: ['$3$ cm', '$4$ cm', '$5$ cm', '$6$ cm'],
+        correct: 2 // 2πr²+2πr(12)=170π => r²+12r-85=0 => (r+17)(r-5)=0 => r=5. index 2.
+      },
+      {
+        id: 14,
+        topic: 'Cuboid · Algebraic Volume',
+        text: 'A rectangular tank has dimensions $3x$, $2x$ and $x$ cm. Its volume is $384$ cm$^3$. Find the value of $x$.',
+        options: ['$2$', '$3$', '$4$', '$6$'],
+        correct: 2 // 3x*2x*x = 6x³ =384 => x³=64 => x=4. index 2.
+      },
+      {
+        id: 15,
+        topic: 'Sphere · Volume & Surface Area',
+        text: 'A sphere has a volume of $288\\pi$ cm$^3$. Find its radius and its total surface area in terms of $\\pi$.',
+        options: [
+          '$r = 6$ cm; $SA = 144\\pi$ cm$^2$',
+          '$r = 6$ cm; $SA = 36\\pi$ cm$^2$',
+          '$r = 8$ cm; $SA = 256\\pi$ cm$^2$',
+          '$r = 4$ cm; $SA = 64\\pi$ cm$^2$'
+        ],
+        correct: 0 // V=4/3πr³=288π => r³=216 => r=6; SA=4πr²=144π. index 0.
+      }
+    ];
+
+    // Fix earlier inconsistencies programmatically: set correct answers based on recomputed values.
+    // (We'll just override the correct indices and text to be consistent.)
+    // 1st question: (3x+1)(2x-3)=65 => x=4.
+    questions[0].text = 'A rectangular garden has a length of $(3x + 1)$ metres and a width of $(2x - 3)$ metres. Its area is $65 \\text{ m}^2$. What is the value of $x$?';
+    questions[0].correct = 2; // option C=4
+
+    // 2nd: area 72, base 2x, height x+3 => x=6 height=9. correct index 2 (option C=9)
+    questions[1].correct = 2;
+
+    // 3rd: circle r=5 area=25π; square side=5√π area=25π -> equal. correct index 2.
+    questions[2].correct = 2;
+
+    // 4th: volume 126 -> x=3 => index 1 (B=3)
+    questions[3].text = 'A rectangular tank has dimensions $2x$, $x$ and $(x + 4)$ cm. Its volume is $126$ cm$^3$. What is the value of $x$?';
+    questions[3].correct = 1; // option B=3
+
+    // 5th: new volume = 144π -> index 3 (D)
+    questions[4].correct = 3;
+
+    // 6th: volume 343 -> index 0 (A)
+    questions[5].correct = 0;
+
+    // 7th: 0.16π -> index 0 (A)
+    questions[6].correct = 0;
+
+    // 8th: area 60 => x=5 -> index 1 (B)
+    questions[7].text = 'A rectangle has a length of $(2x + 5)$ cm and a width of $(x - 1)$ cm. Its area is $60$ cm$^2$. Find the value of $x$.';
+    questions[7].correct = 1; // B=5
+
+    // 9th: area 144 -> index 0 (A)
+    questions[8].correct = 0;
+
+    // 10th: 49π/4 -> index 0 (A)
+    questions[9].correct = 0;
+
+    // 11th: 75π -> index 2 (C)
+    questions[10].correct = 2;
+
+    // 12th: 96π -> index 1 (B)
+    questions[11].correct = 1;
+
+    // 13th: r=5 -> index 2 (C)
+    questions[12].correct = 2;
+
+    // 14th: x=4 -> index 2 (C)
+    questions[13].correct = 2;
+
+    // 15th: r=6, SA=144π -> index 0 (A)
+    questions[14].correct = 0;
+
+    // ----- STATE -----
+    let selectedAnswers = new Array(questions.length).fill(null); // null or option index
+    let checkedStatus = new Array(questions.length).fill(false); // whether checked
+    let correctStatus = new Array(questions.length).fill(false); // whether correct (only valid if checked)
+
+    // ----- DOM REFS -----
+    const grid = document.getElementById('questionsGrid');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const progressFill = document.getElementById('progressFill');
+    const progressLabel = document.getElementById('progressLabel');
+    const progressPercent = document.getElementById('progressPercent');
+    const checkAllBtn = document.getElementById('checkAllBtn');
+    const resetAllBtn = document.getElementById('resetAllBtn');
+    const completionBanner = document.getElementById('completionBanner');
+
+    // ----- RENDER -----
+    function render() {
+      grid.innerHTML = '';
+      questions.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.style.animationDelay = (idx * 0.03) + 's';
+
+        // header
+        const header = document.createElement('div');
+        header.className = 'question-header';
+        header.innerHTML = `
+          <span class="q-number">${idx + 1}</span>
+          <span class="q-topic">${q.topic}</span>
+        `;
+        card.appendChild(header);
+
+        // text
+        const textDiv = document.createElement('div');
+        textDiv.className = 'question-text';
+        textDiv.innerHTML = q.text;
+        card.appendChild(textDiv);
+
+        // options grid
+        const optGrid = document.createElement('div');
+        optGrid.className = 'options-grid';
+
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          const isChecked = checkedStatus[idx];
+          const isSelected = selectedAnswers[idx] === optIdx;
+          const isCorrect = q.correct === optIdx;
+
+          if (isChecked) {
+            if (isCorrect) btn.classList.add('correct');
+            else if (isSelected) btn.classList.add('wrong');
+          } else {
+            if (isSelected) btn.classList.add('selected');
+          }
+
+          btn.innerHTML = `<span class="letter">${letters[optIdx]}</span> ${opt}`;
+          btn.disabled = isChecked;
+          btn.addEventListener('click', () => selectOption(idx, optIdx));
+          optGrid.appendChild(btn);
+        });
+        card.appendChild(optGrid);
+
+        // feedback row
+        const feedbackRow = document.createElement('div');
+        feedbackRow.className = 'feedback-row';
+
+        const msg = document.createElement('span');
+        msg.className = 'feedback-message';
+        if (checkedStatus[idx]) {
+          if (correctStatus[idx]) {
+            msg.classList.add('correct-msg');
+            msg.innerHTML = '✅ Correct!';
+          } else {
+            msg.classList.add('wrong-msg');
+            msg.innerHTML = `❌ Incorrect — correct answer: ${letters[q.correct]}`;
+          }
+        } else if (selectedAnswers[idx] !== null) {
+          msg.innerHTML = '⏳ Not checked yet';
+          msg.style.color = '#6b8db0';
+        } else {
+          msg.innerHTML = 'Select an answer';
+          msg.style.color = '#a0b8d0';
+        }
+        feedbackRow.appendChild(msg);
+
+        // reset button for individual question
+        const resetBtn = document.createElement('button');
+        resetBtn.className = 'reset-btn';
+        resetBtn.textContent = 'reset';
+        resetBtn.disabled = !checkedStatus[idx] && selectedAnswers[idx] === null;
+        resetBtn.addEventListener('click', () => resetQuestion(idx));
+        feedbackRow.appendChild(resetBtn);
+
+        card.appendChild(feedbackRow);
+        grid.appendChild(card);
+      });
+
+      // re-render MathJax
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([grid]).catch(err => console.warn(err));
+      }
+
+      updateScoreAndProgress();
+      updateCheckAllButton();
+    }
+
+    // ----- INTERACTIONS -----
+    function selectOption(qIdx, optIdx) {
+      if (checkedStatus[qIdx]) return; // already locked
+      selectedAnswers[qIdx] = optIdx;
+      render();
+    }
+
+    function resetQuestion(qIdx) {
+      if (checkedStatus[qIdx] || selectedAnswers[qIdx] !== null) {
+        selectedAnswers[qIdx] = null;
+        checkedStatus[qIdx] = false;
+        correctStatus[qIdx] = false;
+        render();
+      }
+    }
+
+    function checkAllAnswers() {
+      let anyNew = false;
+      questions.forEach((q, idx) => {
+        if (!checkedStatus[idx] && selectedAnswers[idx] !== null) {
+          checkedStatus[idx] = true;
+          correctStatus[idx] = (selectedAnswers[idx] === q.correct);
+          anyNew = true;
+        }
+      });
+      if (anyNew) render();
+    }
+
+    function resetAll() {
+      selectedAnswers = new Array(questions.length).fill(null);
+      checkedStatus = new Array(questions.length).fill(false);
+      correctStatus = new Array(questions.length).fill(false);
+      render();
+    }
+
+    // ----- SCORE & PROGRESS -----
+    function updateScoreAndProgress() {
+      const total = questions.length;
+      const answered = selectedAnswers.filter(a => a !== null).length;
+      const checked = checkedStatus.filter(Boolean).length;
+      const correct = correctStatus.filter(Boolean).length;
+
+      // Score shows correct out of total (only checked count)
+      const scoreText = checked > 0 ? `${correct} / ${checked}` : `0 / 0`;
+      scoreDisplay.textContent = `${correct} / ${total}`; // show correct out of total for simplicity
+
+      // progress based on answered
+      const pct = Math.round((answered / total) * 100);
+      progressFill.style.width = pct + '%';
+      progressLabel.textContent = `${answered} answered · ${checked} checked`;
+      progressPercent.textContent = pct + '%';
+
+      // completion banner
+      if (answered === total && checked === total) {
+        completionBanner.style.display = 'flex';
+      } else {
+        completionBanner.style.display = 'none';
+      }
+
+      // enable/disable check all
+      const anyUncheckedSelected = questions.some((_, idx) => !checkedStatus[idx] && selectedAnswers[idx] !== null);
+      checkAllBtn.disabled = !anyUncheckedSelected;
+    }
+
+    function updateCheckAllButton() {
+      const anyUncheckedSelected = questions.some((_, idx) => !checkedStatus[idx] && selectedAnswers[idx] !== null);
+      checkAllBtn.disabled = !anyUncheckedSelected;
+    }
+
+    // ----- INITIALISE -----
+    function init() {
+      render();
+
+      checkAllBtn.addEventListener('click', checkAllAnswers);
+      resetAllBtn.addEventListener('click', resetAll);
+
+      // expose resetQuestion globally (needed by inline reset buttons)
+      window.resetQuestion = resetQuestion;
+    }
+
+    // run
+    init();
+  </script>
+</body>
+</html>
